@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Generator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>QR Generator</h1>
+
+        <select id="type">
+            <option value="text">Text</option>
+            <option value="url">URL</option>
+            <option value="phone">Phone</option>
+            <option value="email">Email</option>
+        </select>
+
+        <input type="text" id="text" placeholder="Введи текст">
+
+        <div class="buttons">
+            <button onclick="generateQr()">Згенерувати</button>
+            <button onclick="clearQr()">Очистити</button>
+        </div>
+
+        <div id="qrcode"></div>
+
+        <h2>Історія</h2>
+        <div id="history"></div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
