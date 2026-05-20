@@ -3,18 +3,39 @@ import { UrlQr } from './generators/urlQr.js';
 import { PhoneQr } from './generators/phoneQr.js';
 import { EmailQr } from './generators/emailQr.js';
 
-export function createGenerator(type) {
-    switch(type) {
-        case 'url':
-            return new UrlQr();
+const DEFAULT_GENERATOR = TextQr;
 
-        case 'phone':
-            return new PhoneQr();
+const GENERATOR_REGISTRY = {
+    url: UrlQr,
+    phone: PhoneQr,
+    email: EmailQr
+};
 
-        case 'email':
-            return new EmailQr();
-
-        default:
-            return new TextQr();
+function normalizeType(type) {
+    if (typeof type !== 'string') {
+        return '';
     }
+
+    return type.trim().toLowerCase();
+}
+
+function resolveGeneratorClass(type) {
+    const normalizedType = normalizeType(type);
+    return GENERATOR_REGISTRY[normalizedType] || DEFAULT_GENERATOR;
+}
+
+export function registerGenerator(type, GeneratorClass) {
+    const normalizedType = normalizeType(type);
+
+    if (!normalizedType || typeof GeneratorClass !== 'function') {
+        return false;
+    }
+
+    GENERATOR_REGISTRY[normalizedType] = GeneratorClass;
+    return true;
+}
+
+export function createGenerator(type) {
+    const GeneratorClass = resolveGeneratorClass(type);
+    return new GeneratorClass();
 }
